@@ -11,6 +11,9 @@ export interface User {
   role?: 'user' | 'admin' | 'super_admin';
   walletBalance: number;
   referralCode: string;
+  referralCount: number;         // Added for referral tracking
+  completedReferrals: number;    // Added for tracking qualified referrals
+  referralEarnings: number;      // Added for total earnings from referrals
   gamesPlayedToday: number;
   isAdmin: boolean;
   avatarUrl: string;

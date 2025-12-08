@@ -8,21 +8,25 @@ export const DAILY_MISSIONS: Mission[] = [
 ];
 
 export const INITIAL_USER: User = {
-  id: 'u_new',
-  name: 'Guest Player',
+  id: '',
+  name: '',
   mobile: '',
   email: '',
   role: 'user',
   walletBalance: 0,
   referralCode: '',
+  referralCount: 0,
+  completedReferrals: 0,
+  referralEarnings: 0,
   gamesPlayedToday: 0,
   isAdmin: false,
-  avatarUrl: 'https://picsum.photos/100/100?random=1',
+  avatarUrl: 'https://ui-avatars.com/api/?background=random',
   missionsClaimed: [],
   lastActiveDate: new Date().toDateString(),
+  status: 'active'
 };
 
-// Dynamic Name Generation System (1000+ Combinations)
+// Dynamic Name Generation System (For Leaderboard Bots Only)
 const FIRST_NAMES = [
   "Aarav", "Vihaan", "Aditya", "Sai", "Arjun", "Reyansh", "Muhammad", "Avyan",
   "Krishna", "Ishaan", "Shaurya", "Atharv", "Kabir", "Ansh", "Dhruv", "Rudra",
@@ -46,65 +50,19 @@ export const getRandomOpponentName = (): string => {
   return `${first} ${last}`;
 };
 
+// Start with empty arrays for production feel
+export const MOCK_TRANSACTIONS: Transaction[] = [];
+export const MOCK_WITHDRAW_REQUESTS: WithdrawRequest[] = [];
+
+// Bots for leaderboard are fine to keep the app looking alive
 export const MOCK_LEADERBOARD: LeaderboardEntry[] = Array.from({ length: 10 }).map((_, i) => ({
   rank: i + 1,
-  userId: `u-${i}`,
-  name: getRandomOpponentName(), // Use realistic names for leaderboard too
+  userId: `bot-${i}`,
+  name: getRandomOpponentName(),
   wins: Math.floor(20 - i * 1.5),
   prize: i === 0 ? 70 : i === 1 ? 40 : i === 2 ? 25 : 10,
-  avatarUrl: `https://picsum.photos/100/100?random=${i + 10}`,
+  avatarUrl: `https://api.dicebear.com/7.x/avataaars/svg?seed=${i + 10}`,
 }));
-
-export const MOCK_TRANSACTIONS: Transaction[] = [
-  { id: 't1', userId: 'u123', amount: 5, type: 'CREDIT', source: 'MISSION_REWARD', status: 'SUCCESS', date: '2023-10-24 10:30' },
-  { id: 't2', userId: 'u123', amount: 2, type: 'CREDIT', source: 'REFERRAL', status: 'SUCCESS', date: '2023-10-23 14:15' },
-];
-
-export const MOCK_WITHDRAW_REQUESTS: WithdrawRequest[] = [
-  { 
-    id: 'w1', 
-    userId: 'u4', 
-    userName: 'Vikram Das', 
-    mobile: '8855223366', 
-    amount: 200, 
-    upiId: 'vikram@upi', 
-    status: 'pending', 
-    createdAt: '2023-10-25 10:30' 
-  },
-  { 
-    id: 'w2', 
-    userId: 'u2', 
-    userName: 'Amit Verma', 
-    mobile: '9812345678', 
-    amount: 50, 
-    upiId: 'amit@ybl', 
-    status: 'pending', 
-    createdAt: '2023-10-25 09:15' 
-  },
-  { 
-    id: 'w3', 
-    userId: 'u1', 
-    userName: 'Rahul Sharma', 
-    mobile: '9876543210', 
-    amount: 20, 
-    upiId: 'rahul@paytm', 
-    status: 'approved', 
-    createdAt: '2023-10-24 14:00',
-    processedAt: '2023-10-24 14:30'
-  },
-  { 
-    id: 'w4', 
-    userId: 'u3', 
-    userName: 'Priya Singh', 
-    mobile: '7894561230', 
-    amount: 100, 
-    upiId: 'priya@axl', 
-    status: 'rejected', 
-    createdAt: '2023-10-23 11:20',
-    processedAt: '2023-10-23 11:25',
-    rejectionReason: 'Invalid UPI ID'
-  },
-];
 
 export const getLeaderboard = (): Promise<LeaderboardEntry[]> => {
   return new Promise(resolve => setTimeout(() => resolve(MOCK_LEADERBOARD), 800));

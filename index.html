@@ -3,7 +3,7 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
-    <title>SkillPlay Arena</title>
+    <title>Skill Play Arena</title>
     <script src="https://cdn.tailwindcss.com"></script>
     <script>
       tailwind.config = {
@@ -11,21 +11,33 @@
           extend: {
             colors: {
               brand: {
-                50: '#f0f9ff',
-                100: '#e0f2fe',
-                500: '#0ea5e9',
-                600: '#0284c7',
-                700: '#0369a1',
-                900: '#0c4a6e',
+                50: '#f5f3ff', // Light Violet
+                100: '#ede9fe',
+                200: '#ddd6fe',
+                300: '#c4b5fd',
+                400: '#a78bfa',
+                500: '#8b5cf6', // Violet/Purple Main
+                600: '#7c3aed',
+                700: '#6d28d9',
+                800: '#5b21b6',
+                900: '#4c1d95', // Deep Purple
+                950: '#2e1065',
               },
               accent: {
-                500: '#eab308', // Gold for coins/rewards
-                600: '#ca8a04',
+                500: '#06b6d4', // Cyan
+                600: '#0891b2',
               }
             },
             animation: {
               'spin-slow': 'spin 3s linear infinite',
               'pulse-fast': 'pulse 1s cubic-bezier(0.4, 0, 0.6, 1) infinite',
+              'float': 'float 3s ease-in-out infinite',
+            },
+            keyframes: {
+              float: {
+                '0%, 100%': { transform: 'translateY(0)' },
+                '50%': { transform: 'translateY(-10px)' },
+              }
             }
           }
         }
@@ -41,6 +53,13 @@
           -ms-overflow-style: none;  /* IE and Edge */
           scrollbar-width: none;  /* Firefox */
       }
+      
+      .glass-effect {
+        background: rgba(255, 255, 255, 0.05);
+        backdrop-filter: blur(10px);
+        -webkit-backdrop-filter: blur(10px);
+        border: 1px solid rgba(255, 255, 255, 0.1);
+      }
     </style>
   <script type="importmap">
 {
@@ -54,7 +73,7 @@
 }
 </script>
 </head>
-  <body class="bg-slate-50 text-slate-900 select-none overflow-hidden fixed inset-0">
+  <body class="bg-slate-900 text-slate-100 select-none overflow-hidden fixed inset-0">
     <div id="root" class="h-full w-full overflow-y-auto no-scrollbar"></div>
   </body>
 </html>
